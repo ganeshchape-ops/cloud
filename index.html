@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyCloud — Personal Storage</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main id="authView" class="auth-shell">
+    <section class="auth-art">
+      <div class="brand"><span class="brand-mark">☁</span> MyCloud</div>
+      <div class="art-copy">
+        <span class="eyebrow">YOUR SPACE. YOUR MEMORIES.</span>
+        <h1>Everything you love,<br><em>in one safe place.</em></h1>
+        <p>Keep your photos and videos together in your own personal space.</p>
+        <div class="art-pills"><span>✦ Private gallery</span><span>↗ Easy access</span></div>
+      </div>
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="floating-card"><span class="float-icon">▧</span><div><b>Your memories</b><small>All in one place</small></div><span class="float-check">✓</span></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-top"><span class="mobile-brand">☁ MyCloud</span><span>Personal cloud storage</span></div>
+      <div class="auth-box">
+        <div class="auth-heading"><span class="eyebrow">WELCOME</span><h2 id="authTitle">Sign in to MyCloud</h2><p id="authSubtitle">Enter your details to access your personal gallery.</p></div>
+        <form id="authForm">
+          <div id="nameField" class="field hidden"><label for="fullName">Full name</label><input id="fullName" type="text" placeholder="Your name" autocomplete="name"></div>
+          <div class="field"><label for="email">Email address</label><div class="input-wrap"><span>✉</span><input id="email" type="email" placeholder="you@example.com" required autocomplete="email"></div></div>
+          <div class="field"><label for="password">Password</label><div class="input-wrap"><span>♙</span><input id="password" type="password" placeholder="Enter your password" required minlength="4" autocomplete="current-password"><button class="eye" type="button" id="togglePassword">Show</button></div></div>
+          <p id="authError" class="error"></p>
+          <button class="primary-btn full-btn" id="authSubmit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="switch-auth"><span id="switchText">New to MyCloud?</span> <button id="switchMode" type="button">Create an account</button></p>
+        <div class="demo-note">DEMO FRONTEND · Data is stored in this browser only</div>
+      </div>
+      <footer>© 2026 MyCloud. Your personal space.</footer>
+    </section>
+  </main>
+
+  <main id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand side-brand" href="#"><span class="brand-mark">☁</span> MyCloud</a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-page="photos"><span>▧</span> Photos</button>
+      <button class="nav-item" data-page="videos"><span>▶</span> Videos</button>
+      <div class="side-bottom">
+        <div class="storage-mini"><div class="storage-mini-head"><span>Storage</span><b id="sideStorage">0 MB</b></div><div class="progress"><i id="sideProgress"></i></div><small>Demo limit: 10 GB</small></div>
+        <button class="nav-item logout" id="logoutBtn"><span>↪</span> Sign out</button>
+        <div class="profile"><div class="avatar" id="userAvatar">U</div><div><b id="sideUser">User</b><small id="sideEmail">user@email.com</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="breadcrumb">My workspace <span>/</span> <b id="pageName">Overview</b></div>
+        <div class="top-actions"><span class="secure-tag">● Private space</span><div class="avatar small-avatar" id="topAvatar">U</div></div>
+      </header>
+      <div class="content">
+        <section id="overviewPage" class="page">
+          <div class="welcome-row"><div><span class="eyebrow">YOUR PERSONAL SPACE</span><h1>Good to see you, <span id="welcomeName">there</span> <span class="wave">✦</span></h1><p>Your photos and videos, all together in one place.</p></div><label class="upload-btn"><input id="fileInput" type="file" accept="image/*,video/*" multiple hidden>＋ Upload files</label></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon purple">▧</div><span>Total photos</span><strong id="photoCount">0</strong><small>Your saved pictures</small></article>
+            <article class="stat-card"><div class="stat-icon blue">▶</div><span>Total videos</span><strong id="videoCount">0</strong><small>Your saved videos</small></article>
+            <article class="stat-card storage-card"><div class="stat-icon green">☁</div><span>Storage used</span><strong id="storageUsed">0 MB</strong><small>of 10 GB demo space</small></article>
+          </div>
+          <div class="section-head"><div><h2>Recent uploads</h2><p>Your latest memories</p></div><button class="text-btn" data-go="photos">View gallery →</button></div>
+          <div id="recentGrid" class="media-grid"></div>
+          <div id="emptyRecent" class="empty-state"><div class="empty-icon">▧</div><h3>Your gallery is waiting</h3><p>Upload your first photo or video to see it here.</p><label class="outline-btn">Choose files<input type="file" accept="image/*,video/*" multiple hidden class="inline-upload"></label></div>
+        </section>
+
+        <section id="photosPage" class="page hidden">
+          <div class="page-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h1>Photos</h1><p>All your favourite pictures in one place.</p></div><label class="upload-btn"><input class="inline-upload" type="file" accept="image/*" multiple hidden>＋ Add photos</label></div>
+          <div id="photosGrid" class="media-grid"></div><div id="emptyPhotos" class="empty-state"><div class="empty-icon">▧</div><h3>No photos yet</h3><p>Upload images to build your gallery.</p></div>
+        </section>
+
+        <section id="videosPage" class="page hidden">
+          <div class="page-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h1>Videos</h1><p>Your videos, ready whenever you are.</p></div><label class="upload-btn"><input class="inline-upload" type="file" accept="video/*" multiple hidden>＋ Add videos</label></div>
+          <div id="videosGrid" class="media-grid"></div><div id="emptyVideos" class="empty-state"><div class="empty-icon">▶</div><h3>No videos yet</h3><p>Upload videos to see them here.</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <div id="previewModal" class="modal hidden"><div class="modal-backdrop" id="closePreview"></div><div class="modal-content"><button class="modal-close" id="modalClose">×</button><div id="previewBody"></div></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
